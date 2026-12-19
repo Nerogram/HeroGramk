@@ -21,16 +21,13 @@ jobs:
             APP_HASH = "eb06d4abfb49dc3eeb1aeb98ae0f581e"
             MAPS_V2_API = 0
 
-            SIGNING_KEY_PASSWORD = ${{ secrets.SIGNING_KEY_PASSWORD }}
-            SIGNING_KEY_ALIAS = ${{ secrets.SIGNING_KEY_ALIAS }}
-            SIGNING_KEY_STORE_PASSWORD = ${{ secrets.SIGNING_KEY_PASSWORD }}
-          write-mode: overwrite
-
-      - name: Write google-services.json
-        uses: timheuer/base64-to-file@v1.2
-        with:
-          fileName: google-services.json
-          fileDir: ./TMessagesProj
+            SIGNING_KEY_PASSWORD = herogram123
+            SIGNING_KEY_ALIAS = herogram
+            SIGNING_KEY_STORE_PASSWORD = herogram123
+          write-mode: overwri- name: Generate keystore
+  run: |
+    mkdir -p TMessagesProj/config
+    keytool -genkey -v -keystore TMessagesProj/config/extera.jks -alias herogram -keyalg RSA -keysize 2048 -validity 10000 -storepass herogram123 -keypass herogram123 -dname "CN=HeroGram"
           encodedString: ${{ secrets.GOOGLE_SERVICES_JSON_FILE_IN_BASE64 }}
 
       - name: Write signing keystore file
