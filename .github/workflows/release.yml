@@ -14,6 +14,7 @@ jobs:
       - name: Generate keystore
         run: |
           mkdir -p TMessagesProj/config
+          rm -f TMessagesProj/config/extera.jks
           keytool -genkey -v -keystore TMessagesProj/config/extera.jks -alias herogram -keyalg RSA -keysize 2048 -validity 10000 -storepass herogram123 -keypass herogram123 -dname "CN=HeroGram"
 
       - name: Free disk space
