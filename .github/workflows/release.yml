@@ -11,6 +11,10 @@ jobs:
         run: |
           printf '%s\n' 'APP_ID = 6' 'APP_HASH = "eb06d4abfb49dc3eeb1aeb98ae0f581e"' 'MAPS_V2_API = 0' 'SIGNING_KEY_PASSWORD = herogram123' 'SIGNING_KEY_ALIAS = herogram' 'SIGNING_KEY_STORE_PASSWORD = herogram123' > API_KEYS
 
+      - name: Write google-services.json
+        run: |
+          echo '{"project_info":{"project_number":"123456789012","project_id":"herogram-local","storage_bucket":"herogram-local.appspot.com"},"client":[{"client_info":{"mobilesdk_app_id":"1:123456789012:android:0123456789abcdef","android_client_info":{"package_name":"com.radolyn.ayugram"}},"oauth_client":[],"api_key":[{"current_key":"AIzaSyDummyKeyForLocalBuildOnly000000000"}],"services":{"appinvite_service":{"other_platform_oauth_client":[]}}}],"configuration_version":"1"}' > TMessagesProj/google-services.json
+
       - name: Generate keystore
         run: |
           mkdir -p TMessagesProj/config
@@ -35,7 +39,7 @@ jobs:
       - name: Build
         run: |
           chmod +x gradlew
-          ./gradlew assembleAfatRelease --no-daemon
+          ./gradlew assembleAfatRelease --no-daemon -Dorg.gradle.jvmargs="-Xmx6g -Xss64m -XX:MaxMetaspaceSize=1g"
 
       - uses: actions/upload-artifact@v4
         with:
